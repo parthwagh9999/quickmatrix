@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>QuickMatrix</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><strong style="font-size:12px">QR</strong></div>
+        <div><h1>QuickMatrix</h1><span class="sub" id="qrMeta">100% Offline QR Studio</span></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="resetTabBtn" title="Reset to active tab URL">Reset</button>
+    </header>
+
+    <div class="segmented" id="modeGroup">
+      <button class="seg-btn active" data-mode="url">URL / Text</button>
+      <button class="seg-btn" data-mode="wifi">Wi-Fi</button>
+      <button class="seg-btn" data-mode="time">Timestamp</button>
+    </div>
+
+    <div class="qr-stage" id="qrStage">
+      <canvas id="qrCv" width="220" height="220"></canvas>
+      <div class="qr-err" id="qrErr" style="display:none"></div>
+    </div>
+
+    <section class="card col" id="urlBox">
+      <input class="input" id="txtInp" placeholder="Enter URL or text...">
+      <div class="row" style="gap:6px">
+        <button class="btn btn-sm" id="cleanBtn" style="flex:1">Strip Trackers</button>
+        <button class="btn btn-sm" id="undoStripBtn" style="display:none">Undo Strip</button>
+        <button class="btn btn-sm" id="clearTxtBtn">Clear</button>
+      </div>
+    </section>
+
+    <section class="card col" id="wifiBox" style="display:none">
+      <input class="input" id="wSsid" placeholder="Wi-Fi Network Name (SSID)">
+      <div class="row" style="gap:6px">
+        <select class="input" id="wAuth" style="width:118px">
+          <option value="WPA" selected>WPA/WPA2</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">None / Open</option>
+        </select>
+        <label class="row" style="gap:5px;font-size:11.5px;cursor:pointer">
+          <input type="checkbox" id="wHidden"> Hidden SSID
+        </label>
+      </div>
+      <div class="row" id="wPassRow" style="gap:6px">
+        <input class="input" type="password" id="wPass" placeholder="Wi-Fi Password" style="flex:1">
+        <button class="btn btn-sm" id="togglePassBtn" type="button">Show</button>
+      </div>
+    </section>
+
+    <section class="card col" id="timeBox" style="display:none">
+      <div class="row" style="gap:6px">
+        <select class="input" id="tFmt" style="flex:1">
+          <option value="iso" selected>ISO 8601 (UTC)</option>
+          <option value="local">Local ISO</option>
+          <option value="unix_s">Unix Seconds</option>
+          <option value="unix_ms">Unix Milliseconds</option>
+          <option value="human">Readable Date/Time</option>
+        </select>
+        <button class="btn btn-sm" id="tNowBtn">Now</button>
+      </div>
+      <input class="input tabular" id="tPreview" readonly>
+    </section>
+
+    <section class="card row" style="padding:9px 12px;gap:8px">
+      <label class="row" style="gap:4px;font-size:11.5px">
+        ECC
+        <select class="input" id="eccSel" style="width:56px;padding:4px 6px">
+          <option value="L" selected>L</option>
+          <option value="M">M</option>
+          <option value="Q">Q</option>
+          <option value="H">H</option>
+        </select>
+      </label>
+      <label class="row" style="gap:4px;font-size:11.5px">
+        FG <input type="color" id="fgCol" value="#0F172A" style="width:26px;height:24px;border:none;background:none;padding:0;cursor:pointer">
+      </label>
+      <label class="row" style="gap:4px;font-size:11.5px">
+        BG <input type="color" id="bgCol" value="#FFFFFF" style="width:26px;height:24px;border:none;background:none;padding:0;cursor:pointer">
+      </label>
+    </section>
+
+    <div class="row" style="gap:6px">
+      <button class="btn btn-primary" id="copyBtn" style="flex:1">Copy PNG</button>
+      <button class="btn" id="dlPngBtn">PNG</button>
+      <button class="btn" id="svgBtn">SVG</button>
+    </div>
+
+    <footer class="footer"><span>ISO 18004 V1–V20 · Quiet-zone</span><span>Offline</span></footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="../utils/qr_matrix.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

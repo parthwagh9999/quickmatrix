@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "QuickMatrix \u2014 Offline QR Code Studio",
+  "version": "1.0.0",
+  "description": "100% offline scannable QR codes for your current tab, custom text, or Guest Wi-Fi.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "QuickMatrix"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
