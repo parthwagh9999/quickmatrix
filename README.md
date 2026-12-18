@@ -6,6 +6,16 @@
 
 ![QuickMatrix Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. URL Clean & Live QR Matrix | 2. Custom Link & PNG/SVG Export |
+| :---: | :---: |
+| ![1. URL Clean & Live QR Matrix](docs/01-overview.png)<br>_Strips tracking params automatically and builds sharp offline QR codes._ | ![2. Custom Link & PNG/SVG Export](docs/02-action.png)<br>_Zero-dependency encoder supporting long UTF-8 URLs & instant downloads._ |
+
+| 3. Wi-Fi Credentials QR Mode | 4. Epoch Timestamp Utility |
+| :---: | :---: |
+| ![3. Wi-Fi Credentials QR Mode](docs/03-controls.png)<br>_Generate scannable WPA/WEP guest Wi-Fi join QR codes completely offline._ | ![4. Epoch Timestamp Utility](docs/04-result.png)<br>_Convert Unix timestamps to ISO/local dates alongside Reset controls._ |
+
 ## Overview
 100% offline scannable QR codes for your current tab, custom text, or Guest Wi-Fi. Built using `Toolbar Action Popup` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -50,6 +60,10 @@ README.md
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
